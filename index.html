@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>On Time - 복습 플래너</title>
+    <style>
+        /* CSS: 웹사이트를 예쁘게 꾸미는 부분 */
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        .container { max-width: 500px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 10px; }
+        h1 { color: #333; text-align: center; }
+        input, button { padding: 10px; margin-top: 10px; width: 100%; box-sizing: border-box; }
+        button { background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 20px; background: #f9f9f9; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>On Time ⏱️</h1>
+    
+    <label for="subject">📖 공부한 과목:</label>
+    <input type="text" id="subject" placeholder="예: 수학, 영어">
+
+    <label for="date">📅 공부한 날짜:</label>
+    <input type="date" id="studyDate">
+
+    <button onclick="calculateReview()">복습 날짜 계산하기</button>
+
+    <div id="resultArea" class="result" style="display:none;">
+        <strong>결과:</strong>
+        <p id="reviewMessage"></p>
+    </div>
+</div>
+
+<script>
+    // JavaScript: 계산을 담당하는 부분
+    function calculateReview() {
+        const subject = document.getElementById('subject').value;
+        const studyDateValue = document.getElementById('studyDate').value;
+
+        if (!subject || !studyDateValue) {
+            alert("과목과 날짜를 모두 입력해주세요!");
+            return;
+        }
+
+        // 선택한 날짜로부터 7일 뒤를 계산
+        const date = new Date(studyDateValue);
+        date.setDate(date.getDate() + 7); // 7일을 더함
+
+        const reviewDate = date.toLocaleDateString(); // 보기 편한 날짜 형식으로 변환
+
+        // 화면에 보여주기
+        document.getElementById('resultArea').style.display = "block";
+        document.getElementById('reviewMessage').innerText = 
+            `'${subject}' 과목의 1차 복습일은 ${reviewDate} 입니다. 잊지 마세요!`;
+    }
+</script>
+
+</body>
+</html>
